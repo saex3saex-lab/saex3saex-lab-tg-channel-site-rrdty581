@@ -1,0 +1,316 @@
+{
+  "channel": {
+    "title": "Заметки практикующего трейдера",
+    "handle": "@rrdty581",
+    "avatar": "./media/channel-avatar.jpg",
+    "description": "Заметки практикующего трейдера:  технический анализ, разбор паттернов и риск-менеджмент. А еще — изнанка дисциплины: как тренировки, йога и биохакинг помогают сохранять холодную голову у терминала.",
+    "telegramUrl": "https://t.me/rrdty581",
+    "subscribers": "4",
+    "updatedAt": "2026-12-07T15:17:21.093Z"
+  },
+  "posts": [
+    {
+      "id": 21,
+      "date": "2026-09-25T08:19:41+00:00",
+      "views": 11,
+      "telegramPostUrl": "https://t.me/rrdty581/21",
+      "tags": [
+        "nzdjpy",
+        "forex",
+        "трейдинг",
+        "техническийанализ",
+        "сигналыфорекс",
+        "trading",
+        "technicalanalysis",
+        "forexsignals",
+        "NZD/JPY",
+        "Sell"
+      ],
+      "html": "<p><b>NZD/JPY (H1)</b></p><p><b>Направление сделки:</b> Sell</p><p><b>Техническое обоснование:</b> На графике H1 развивается нисходящая структура: пробит локальный диапазон консолидации, котировки закрепились под обеими скользящими средними. Гистограмма MACD находится глубоко в отрицательной зоне ниже сигнальной линии, подтверждая сильное давление продавцов. После импульсного снижения к 89.52 наблюдается слабая коррекция, предоставляющая возможность входа по тренду.</p><p><b>Цена входа:</b> 89.65 – 89.75 (продажи на тесте пробитого уровня/динамического сопротивления) или текущая ~89.64</p><p><b>Стоп-лосс (S/L):</b> 90.05 (за локальный максимум и кластер скользящих средних)</p><p><b>Тейк-профит (T/P):</b> 89.15 – 88.95 (зона поддержки от 15–17 сентября)</p><p><b>Риск-менеджмент:</b> Не более 1–2% риска на сделку от депозита. Свободная маржа позволяет соблюдать консервативный лот, открытых позиций в терминале нет. Горизонт отработки — 24–48 часов.</p><p><span class=\"inline-tag\">#NZDJPY</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Трейдинг</span> <span class=\"inline-tag\">#ТехническийАнализ</span> <span class=\"inline-tag\">#СигналыФорекс</span></p><p>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.</p><p><b>NZD/JPY (H1)</b></p><p><b>Trade Direction:</b> Sell</p><p><b>Technical Rationale:</b> The H1 chart confirms a bearish continuation: price broke below the local consolidation range and settled firmly under both moving averages. The MACD histogram is expanding deeper into the negative zone below its signal line, confirming dominant selling momentum. The shallow bounce from 89.52 offers a trend-continuation entry on a retest.</p><p><b>Entry Price:</b> 89.65 – 89.75 (pullback to resistance) or current market price ~89.64</p><p><b>Stop-Loss (S/L):</b> 90.05 (above the swing high and moving average resistance cluster)</p><p><b>Take-Profit (T/P):</b> 89.15 – 88.95 (key demand zone from Sep 15–17)</p><p><b>Risk Management:</b> Limit risk to 1–2% of account balance per trade. No existing positions on the account; maintain conservative position sizing. Target execution horizon: 24–48 hours.</p><p><span class=\"inline-tag\">#NZDJPY</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#TechnicalAnalysis</span> <span class=\"inline-tag\">#ForexSignals</span></p><p>⚠️ Disclaimer: Analysis and trades are for educational purposes only and do not constitute individual investment advice. Trading involves risk — manage your risks independently.</p>",
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "✍",
+          "count": 1
+        },
+        {
+          "emoji": "👍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "date": "2026-09-21T13:42:09+00:00",
+      "views": 11,
+      "telegramPostUrl": "https://t.me/rrdty581/20",
+      "tags": [
+        "chfjpy",
+        "форекс",
+        "трейдинг",
+        "теханализ",
+        "сигналы",
+        "macd",
+        "forex",
+        "trading",
+        "technicalanalysis",
+        "forexsignals",
+        "CHF/JPY",
+        "Sell"
+      ],
+      "html": "<p><b>Торговый план: CHF/JPY (H1)</b></p><p><b>Направление сделки:</b> Sell (удержание текущих коротких позиций / вход на коррекцию).</p><p><b>Техническое обоснование:</b> Цена подошла к ключевой зоне сопротивления в районе локального максимума 191.60–191.70, образовав повторный тест вершины (паттерн «Двойная вершина»). На гистограмме MACD (12, 26, 9) формируется выраженная медвежья дивергенция: котировки обновили максимум, в то время как столбцы гистограммы существенно ниже пика от 18 сентября, указывая на истощение восходящего импульса.</p><p><b>Цена входа:</b> 191.45 – 191.65 (текущие уровни / добор у верхней границы сопротивления).</p><p><b>Стоп-лосс (S/L):</b> 191.95 (вынос за пределы локального максимума).</p><p><b>Тейк-профит (T/P):</b></p><p>T/P 1: 190.70 (ближайшая динамическая поддержка и уровень предыдущего разворота).</p><p>T/P 2: 190.15 (район скользящих средних и текущих тейк-профитов открытых позиций).</p><p><b>Риск-менеджмент:</b>  Не наращивать объем без жесткого соблюдения стоп-приказа. Горизонт отработки — 24–48 часов.</p><p>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.</p><p><span class=\"inline-tag\">#CHFJPY</span> <span class=\"inline-tag\">#Форекс</span> <span class=\"inline-tag\">#Трейдинг</span> <span class=\"inline-tag\">#Теханализ</span> <span class=\"inline-tag\">#Сигналы</span> <span class=\"inline-tag\">#MACD</span></p><p><b>Trading Plan: CHF/JPY (H1)</b></p><p><b>Trade Direction:</b> Sell (holding existing short positions / pullback entry).</p><p><b>Technical Rationale:</b> Price is testing a key resistance zone near the local high at 191.60–191.70, forming a potential Double Top pattern. A clear bearish divergence is visible on the MACD (12, 26, 9) indicator: while price pushed towards the highs, MACD histogram peaks are markedly lower than those on September 18, signaling buyer exhaustion.</p><p><b>Entry Price:</b> 191.45 – 191.65 (market price / limit orders near resistance).</p><p><b>Stop-Loss (S/L):</b> 191.95 (above the swing high).</p><p><b>Take-Profit (T/P):</b></p><p>T/P 1: 190.70 (immediate support / prior swing level).</p><p>T/P 2: 190.15 (moving average confluence zone / existing order targets).</p><p><b>Risk Management:</b>  Avoid over-leveraging and strictly enforce the protective stop. Target horizon: 24–48 hours.</p><p>⚠️ Disclaimer: Analytics and trade setups are for educational purposes only and do not constitute individual investment advice. Trading involves significant risk — manage your risk independently.</p><p><span class=\"inline-tag\">#CHFJPY</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#TechnicalAnalysis</span> <span class=\"inline-tag\">#ForexSignals</span> <span class=\"inline-tag\">#MACD</span></p>",
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "✍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "date": "2026-09-12T18:30:07+00:00",
+      "views": 9,
+      "telegramPostUrl": "https://t.me/rrdty581/19",
+      "tags": [
+        "график"
+      ],
+      "html": "",
+      "media": [
+        {
+          "url": "./media/post-19-1.jpg",
+          "caption": "График / изображение к посту #19"
+        }
+      ],
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "😁",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "date": "2026-09-10T07:51:04+00:00",
+      "views": 10,
+      "telegramPostUrl": "https://t.me/rrdty581/18",
+      "tags": [
+        "eurjpy",
+        "forex",
+        "трейдинг",
+        "теханализ",
+        "tradingview",
+        "сигналы",
+        "trading",
+        "technicalanalysis",
+        "tradingsignals",
+        "fx",
+        "EUR/JPY",
+        "Buy"
+      ],
+      "html": "<p><b>EUR/JPY (M30) — Торговый план</b></p><p><b>Направление сделки:</b> Buy (Коррекционный лонг / отскок от базы).</p><p><b>Техническое обоснование:</b> После затяжного импульсного снижения пара перешла в фазу консолидации над ключевой поддержкой 178.20–178.30. На индикаторе MACD зафиксирована отработка бычьей конвергенции с выходом гистограммы в нейтрально-положительную зону выше нулевой линии. Текущее сжатие волатильности у быстрой скользящей средней указывает на подготовку к техническому отскоку к синей динамической средней.</p><p><b>Цена входа:</b> 178.50 – 178.65 (текущий диапазон консолидации).</p><p><b>Стоп-лосс (S/L):</b> 178.10 (за локальный минимум консолидации).</p><p><b>Тейк-профит (T/P):</b> 179.80 – 180.10 (тест старшей скользящей средней и уровень скопления безубытка текущих позиций).</p><p><b>Риск-менеджмент:</b>   Контролируйте уровень маржи.</p><p>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.</p><p><span class=\"inline-tag\">#EURJPY</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Трейдинг</span> <span class=\"inline-tag\">#Теханализ</span> <span class=\"inline-tag\">#TradingView</span> <span class=\"inline-tag\">#Сигналы</span></p><p><b>EUR/JPY (M30) — Trading Plan</b></p><p><b>Trade Direction:</b> Buy (Corrective long / base bounce).</p><p><b>Technical Rationale:</b> Following a sharp impulsive drop, the pair entered a consolidation range above key support at 178.20–178.30. MACD confirms a bullish convergence, with the histogram recovering into neutral/positive territory above the zero line. Current price contraction around the fast MA signals potential for a technical rebound toward the blue dynamic moving average.</p><p><b>Entry Price:</b> 178.50 – 178.65 (current consolidation zone).</p><p><b>Stop-Loss (S/L):</b> 178.10 (below the local structure low).</p><p><b>Take-Profit (T/P):</b> 179.80 – 180.10 (test of the higher dynamic MA and cluster of open break-even targets).</p><p><b>Risk Management:</b>  Keep tight control over free margin.</p><p>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.</p><p><span class=\"inline-tag\">#EURJPY</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#TechnicalAnalysis</span> <span class=\"inline-tag\">#TradingSignals</span> <span class=\"inline-tag\">#FX</span></p>",
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "👍",
+          "count": 2
+        },
+        {
+          "emoji": "✍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "date": "2026-09-08T06:36:43+00:00",
+      "views": 8,
+      "telegramPostUrl": "https://t.me/rrdty581/16",
+      "tags": [
+        "audusd",
+        "forex",
+        "трейдинг",
+        "теханализ",
+        "рынок",
+        "trading",
+        "technicalanalysis",
+        "forexsignals",
+        "AUD/USD",
+        "Sell"
+      ],
+      "html": "<p><b>AUD/USD (H4)</b></p><p><b>Направление сделки:</b> Sell</p><p><b>Техническое обоснование:</b> Тест ключевого горизонтального сопротивления в зоне 0.7220 с серией пин-баров/свечей с длинными верхними тенями (отторжение максимумов). На индикаторе MACD четко прослеживается медвежья дивергенция: цена обновила локальный пик, тогда как гистограмма демонстрирует затухание восходящего импульса.</p><p><b>Цена входа:</b> 0.7210 – 0.7215</p><p><b>Стоп-лосс (S/L):</b> 0.7235 (за локальный экстремум)</p><p><b>Тейк-профит (T/P):</b> 0.7175 (тест быстрой скользящей средней; горизонт 1–2 суток), расширенная цель — 0.7140</p><p><b>Риск-менеджмент:</b> Учитывайте наличие ранее набранной сетки коротких позиций по AUD/USD в просадке. Не наращивайте совокупный объем без сокращения плеча, сохраняйте запас свободной маржи.</p><p>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.</p><p><span class=\"inline-tag\">#AUDUSD</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Трейдинг</span> <span class=\"inline-tag\">#ТехАнализ</span> <span class=\"inline-tag\">#Рынок</span></p><p><b>AUD/USD (H4)</b></p><p><b>Trade Direction:</b> Sell</p><p><b>Technical Rationale:</b> Rejection at key resistance around 0.7220 marked by upper wicks on recent H4 candles. MACD displays a prominent bearish divergence: price printed higher highs while the oscillator histogram peaked significantly lower, indicating fading bullish momentum.</p><p><b>Entry Price:</b> 0.7210 – 0.7215</p><p><b>Stop-Loss (S/L):</b> 0.7235 (above the local swing high)</p><p><b>Take-Profit (T/P):</b> 0.7175 (first dynamic support / moving average; 1–2 days target), secondary target — 0.7140</p><p><b>Risk Management:</b> Given the existing short grid positions currently running on this pair, avoid overleveraging cumulative exposure and carefully maintain margin requirements.</p><p>⚠️ Disclaimer: Analytics and trades are strictly for educational purposes and do not constitute individual investment advice. Trading involves risk — manage your risks independently.</p><p><span class=\"inline-tag\">#AUDUSD</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#TechnicalAnalysis</span> <span class=\"inline-tag\">#ForexSignals</span></p>",
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "❤",
+          "count": 1
+        },
+        {
+          "emoji": "👍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "date": "2026-09-03T21:34:40+00:00",
+      "views": 10,
+      "telegramPostUrl": "https://t.me/rrdty581/15",
+      "tags": [
+        "EUR/JPY",
+        "график"
+      ],
+      "html": "<p>EUR/JPY</p>",
+      "media": [
+        {
+          "url": "./media/post-15-1.jpg",
+          "caption": "График / изображение к посту #15"
+        }
+      ],
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "✍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "date": "2026-09-02T07:00:13+00:00",
+      "views": 7,
+      "telegramPostUrl": "https://t.me/rrdty581/14",
+      "tags": [],
+      "html": "<p>&quot;Повторение азиатского кризиса 1997&nbsp;года? В&nbsp;HSBC увидели сходства&quot;</p><p><a href=\"https://ru.investing.com/news/economy-news/article-3372301\" target=\"_blank\" rel=\"noopener\">https://ru.investing.com/news/economy-news/article-3372301</a></p>",
+      "linkPreview": {
+        "url": "https://ru.investing.com/news/economy-news/article-3372301",
+        "siteName": "Investing.com Россия",
+        "title": "Повторение азиатского кризиса 1997 года? В HSBC увидели сходства От Investing.com"
+      },
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "👍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "date": "2026-09-01T04:28:04+00:00",
+      "views": 7,
+      "telegramPostUrl": "https://t.me/rrdty581/13",
+      "tags": [],
+      "html": "<p><a href=\"https://x.com/MarketPowerUA/status/2094573126868701283\" target=\"_blank\" rel=\"noopener\">https://x.com/MarketPowerUA/status/2094573126868701283</a></p>",
+      "linkPreview": {
+        "url": "https://x.com/MarketPowerUA/status/2094573126868701283",
+        "siteName": "X (formerly Twitter)",
+        "title": "Економічний патруль (@MarketPowerUA) on X",
+        "description": "Будуть грабувати:Президентка Єврокомісії Урсула фон дер Ляєн заявила, що Європа має поставити заощадження людей «на службу своїм компаніям».За її словами, €10 трильйонів заощаджень європейськи…"
+      },
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "👍",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "date": "2026-08-30T08:44:48+00:00",
+      "views": 10,
+      "telegramPostUrl": "https://t.me/rrdty581/12",
+      "tags": [
+        "btc",
+        "crypto",
+        "trading",
+        "bitcoin",
+        "technicalanalysis",
+        "BTC/USD",
+        "Buy",
+        "график"
+      ],
+      "html": "<p><b>BTC/USD (H1 / H4)</b><br/><b>Trade Direction:</b> Buy<br/><b>Technical Rationale:</b> The H4 timeframe shows price holding dynamic moving average support following an impulsive rally. On the H1 chart, the corrective pullback has completed, price is consolidating above local support, and the MACD histogram is recovering toward positive territory, confirming fading bearish momentum.<br/><b>Entry Price:</b> 77,900 – 78,150<br/><b>Stop-Loss (S/L):</b> 77,200 (below the local consolidation low)<br/><b>Take-Profit (T/P):</b> 79,500 (TP1), 80,600 (TP2 / retest of highs)<br/><b>Risk Management:</b> Limit risk to 1–2% of capital per trade; move stop-loss to breakeven once TP1 is achieved.<br/><span class=\"inline-tag\">#BTC</span> <span class=\"inline-tag\">#Crypto</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#Bitcoin</span> <span class=\"inline-tag\">#TechnicalAnalysis</span><br/>⚠️ Disclaimer: Analytics and trades are strictly for educational purposes and do not constitute individual investment advice. Trading involves risk — manage your risks independently.</p>",
+      "media": [
+        {
+          "url": "./media/post-12-1.jpg",
+          "caption": "График / изображение к посту #12"
+        }
+      ],
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "👍",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2026-08-30T08:42:08+00:00",
+      "views": 6,
+      "telegramPostUrl": "https://t.me/rrdty581/9",
+      "tags": [
+        "btc",
+        "crypto",
+        "trading",
+        "bitcoin",
+        "техническийанализ",
+        "BTC/USD",
+        "Buy"
+      ],
+      "html": "<p><b>BTC/USD (H1 / H4)</b><br/><b>Направление сделки:</b> Buy<br/><b>Техническое обоснование:</b> На графике H4 цена удерживает динамическую поддержку скользящей средней после импульсного роста. На таймфрейме H1 завершилась фаза нисходящей коррекции, котировки закрепились выше локальной полки накопления, а гистограмма MACD выходит в зону положительных значений, подтверждая затухание медвежьего давления.<br/><b>Цена входа:</b> 77 900 – 78 150<br/><b>Стоп-лосс (S/L):</b> 77 200 (за локальный минимум консолидации)<br/><b>Тейк-профит (T/P):</b> 79 500 (ближняя цель), 80 600 (ретест локального максимума)<br/><b>Риск-менеджмент:</b> Закладывайте не более 1–2% риска на депозит, при достижении первой цели переводите позицию в безубыток.<br/><span class=\"inline-tag\">#BTC</span> <span class=\"inline-tag\">#Crypto</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#Bitcoin</span> <span class=\"inline-tag\">#ТехническийАнализ</span><br/>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.</p>",
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "✍",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2026-08-27T19:35:57+00:00",
+      "views": 6,
+      "telegramPostUrl": "https://t.me/rrdty581/6",
+      "tags": [
+        "AUD/JPY"
+      ],
+      "html": "<p>📉 <b>AUD/JPY | Шорт-сценарий (H1)</b><br/><b>Техническое обоснование:</b> После сильного восходящего тренда на графике развивается локальная перекупленность, цена уперлась в верхнюю границу текущего диапазона (район 114.67). Гистограмма MACD (12, 26, 9) формирует явную медвежью дивергенцию: каждый новый локальный ценовой максимум сопровождается более низкими пиками гистограммы.<br/><b>Цена входа:</b> 114.60 – 114.67 (текущие уровни)<br/><b>Стоп-лосс (S/L):</b> 114.95 (выше локального экстремума и сопротивления)<br/><b>Тейк-профит (T/P):</b> 113.80 / 113.40 (горизонт отработки: 1–2 дня)<br/><b>Риск-менеджмент:</b> Риск на сделку не более 1–2% от депозита. Контролируйте уровень маржи.</p>",
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "👍",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2026-08-27T19:35:17+00:00",
+      "views": 6,
+      "telegramPostUrl": "https://t.me/rrdty581/5",
+      "tags": [
+        "AUD/JPY",
+        "Sell",
+        "график"
+      ],
+      "html": "<p>📉 <b>AUD/JPY | Short Setup (H1)</b><br/><b>Technical Rationale:</b> Following a strong upward trend, the price is showing local overbought conditions and testing the upper boundary of the current range around 114.67. Meanwhile, the MACD histogram (12, 26, 9) forms a clear bearish divergence—each new local price high is accompanied by lower histogram peaks.<br/><b>Entry Price:</b> 114.60 – 114.67 (current levels)<br/><b>Stop-Loss (S/L):</b> 114.95 (above the local extreme and resistance)<br/><b>Take-Profit (T/P):</b> 113.80 / 113.40 (horizon: 1–2 days)<br/><b>Risk Management:</b> Risk per trade not to exceed 1–2% of the deposit. Monitor your margin level.</p>",
+      "media": [
+        {
+          "url": "./media/post-5-1.jpg",
+          "caption": "График / изображение к посту #5"
+        }
+      ],
+      "comments": [],
+      "reactions": [
+        {
+          "emoji": "✍",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

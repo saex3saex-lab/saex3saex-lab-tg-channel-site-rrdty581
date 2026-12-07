@@ -1,0 +1,69 @@
+name: Sync Telegram & Deploy Site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Автоматическая синхронизация каждые 30 минут
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync public Telegram channel
+        env:
+          TG_CHANNEL: ${{ vars.TG_CHANNEL || 'rrdty581' }}
+        run: |
+          npm run sync:tg
+          if [ -n "$(git status --porcelain public/data/posts.json public/media)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/posts.json public/media
+            git commit -m "chore: sync posts from Telegram"
+            git push
+          fi
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
