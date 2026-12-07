@@ -1,0 +1,20 @@
+{
+  "name": "tg-channel-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Веб-зеркало Telegram-канала с текстовыми постами и интерактивными графиками для бесплатного хостинга",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync:tg": "node scripts/sync_telegram.mjs",
+    "import:tg": "node scripts/import_export.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.4"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

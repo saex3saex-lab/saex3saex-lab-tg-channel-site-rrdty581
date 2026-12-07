@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script>
+    <title>Заметки практикующего трейдера — лента Telegram-канала</title>
+    <meta
+      name="description"
+      content="Заметки практикующего трейдера: технический анализ, разбор паттернов, риск-менеджмент, графики и интерактивные тесты."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header class="channel-header">
+      <div class="channel-header__inner">
+        <div class="channel-identity">
+          <div class="channel-avatar" id="channelAvatar" aria-hidden="true">ЗТ</div>
+          <div class="channel-meta">
+            <h1 class="channel-title" id="channelTitle">Заметки практикующего трейдера</h1>
+            <p class="channel-sub">
+              <span id="channelHandle">@rrdty581</span>
+              <span aria-hidden="true">·</span>
+              <span id="channelStats">Загрузка…</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="channel-actions">
+          <button type="button" class="btn" id="openToolsBtn">
+            <span aria-hidden="true">＋</span>
+            <span>Импорт / Пост</span>
+          </button>
+          <a
+            id="telegramLink"
+            class="btn btn--primary"
+            href="https://t.me/rrdty581"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+
+      <button type="button" class="pinned-bar" id="pinnedBar" hidden>
+        <span class="pinned-bar__accent" aria-hidden="true"></span>
+        <span class="pinned-bar__body">
+          <span class="pinned-bar__label">Закреплённое сообщение</span>
+          <span class="pinned-bar__text" id="pinnedPreview"></span>
+        </span>
+      </button>
+    </header>
+
+    <main class="page-shell">
+      <section class="channel-bio" aria-label="О канале">
+        <p id="channelDescription"></p>
+      </section>
+
+      <section class="toolbar" aria-label="Поиск и фильтры">
+        <div class="search-field">
+          <svg
+            class="search-field__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Поиск по текстам, тегам и заголовкам графиков…"
+            aria-label="Поиск по постам"
+          />
+        </div>
+
+        <label class="filter-toggle">
+          <input type="checkbox" id="chartsOnlyToggle" />
+          <span>С графиками</span>
+        </label>
+
+        <label class="filter-toggle">
+          <input type="checkbox" id="pollsOnlyToggle" />
+          <span>С тестами</span>
+        </label>
+      </section>
+
+      <nav class="tag-strip" id="tagStrip" aria-label="Фильтр по хештегам"></nav>
+
+      <section class="feed" id="feedContainer" aria-live="polite"></section>
+    </main>
+
+    <!-- Fullscreen Chart / Media Lightbox -->
+    <dialog id="lightboxDialog" class="modal-dialog modal-dialog--wide" closedby="any" aria-labelledby="lightboxTitle">
+      <div class="modal-header">
+        <h2 id="lightboxTitle">Просмотр</h2>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <div class="modal-body" id="lightboxBody"></div>
+    </dialog>
+
+    <!-- Tools Modal: Import Telegram JSON, Compose Draft Post, Appearance -->
+    <dialog id="toolsDialog" class="modal-dialog" closedby="any" aria-labelledby="toolsTitle">
+      <div class="modal-header">
+        <h2 id="toolsTitle">Управление лентой и импорт</h2>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" aria-label="Закрыть">✕</button>
+        </form>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="import" role="tab" aria-selected="true">
+            Импорт из Telegram
+          </button>
+          <button type="button" class="tab-btn" data-tab="compose" role="tab" aria-selected="false">
+            Добавить пост / тест
+          </button>
+          <button type="button" class="tab-btn" data-tab="settings" role="tab" aria-selected="false">
+            Оформление и экспорт
+          </button>
+        </div>
+
+        <div id="tab-import" class="tab-panel form-grid">
+          <div class="dropzone">
+            <strong>Загрузите <code>result.json</code> из Telegram Desktop</strong>
+            <p style="margin:0;font-size:13px;color:var(--text-muted)">
+              В Telegram Desktop откройте канал → ⋯ → «Экспорт истории чата» → формат JSON. Поддерживаются тексты, теги и опросы.
+            </p>
+            <input type="file" id="tgImportInput" accept=".json,application/json" />
+          </div>
+          <p id="importStatus" style="margin:0;font-size:13px;color:var(--text-secondary)"></p>
+        </div>
+
+        <form id="tab-compose" class="tab-panel form-grid" hidden>
+          <div class="form-field">
+            <label for="postTextInput">Текст поста (поддерживаются #хештеги и абзацы)</label>
+            <textarea id="postTextInput" rows="3" required placeholder="Например: Короткий тест по теме недели... #тест #график"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="chartTitleInput">Заголовок графика (опционально)</label>
+              <input id="chartTitleInput" type="text" placeholder="Динамика показателя" />
+            </div>
+            <div class="form-field">
+              <label for="chartTypeInput">Тип графика</label>
+              <select id="chartTypeInput">
+                <option value="line">Линейный</option>
+                <option value="area">С заливкой (Area)</option>
+                <option value="bar">Столбчатый</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="chartLabelsInput">Подписи оси X (через запятую)</label>
+              <input id="chartLabelsInput" type="text" placeholder="Пн, Вт, Ср, Чт, Пт" />
+            </div>
+            <div class="form-field">
+              <label for="chartValuesInput">Значения (через запятую)</label>
+              <input id="chartValuesInput" type="text" placeholder="12, 15.4, 14.8, 18.2, 21" />
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border-subtle);margin:4px 0" />
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pollQuestionInput">Вопрос теста / опроса (опционально)</label>
+              <input id="pollQuestionInput" type="text" placeholder="Какой фактор влияет сильнее?" />
+            </div>
+            <div class="form-field">
+              <label for="pollTypeInput">Режим</label>
+              <select id="pollTypeInput">
+                <option value="quiz">Викторина (с правильным ответом)</option>
+                <option value="poll">Опрос (один вариант)</option>
+                <option value="poll-multi">Опрос (несколько вариантов)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="pollOptionsInput">Варианты ответа (каждый с новой строки)</label>
+            <textarea id="pollOptionsInput" rows="3" placeholder="Вариант 1&#10;Вариант 2&#10;Вариант 3"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pollCorrectInput">Номер верного ответа (для викторины, с 1)</label>
+              <input id="pollCorrectInput" type="number" min="1" value="1" />
+            </div>
+            <div class="form-field">
+              <label for="pollExplanationInput">Пояснение после ответа (опционально)</label>
+              <input id="pollExplanationInput" type="text" placeholder="Почему этот вариант верный…" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Опубликовать в ленте (предпросмотр)</button>
+        </form>
+
+        <div id="tab-settings" class="tab-panel form-grid" hidden>
+          <div class="form-field">
+            <label>Цветовая схема</label>
+            <div class="theme-options" id="themeOptions">
+              <label class="theme-option">
+                <input type="radio" name="themeScheme" value="system" />
+                <span id="systemThemeLabel">Системная</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="themeScheme" value="light" />
+                <span>Светлая</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="themeScheme" value="dark" />
+                <span>Тёмная</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Сохранить текущую ленту в файл</label>
+            <p style="margin:0 0 6px;font-size:13px;color:var(--text-muted)">
+              Скачайте обновлённый <code>posts.json</code> и замените им файл в <code>public/data/posts.json</code> вашего репозитория.
+            </p>
+            <button type="button" class="btn" id="downloadJsonBtn">Скачать posts.json</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
