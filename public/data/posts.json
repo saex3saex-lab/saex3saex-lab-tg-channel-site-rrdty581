@@ -3,12 +3,24 @@
     "title": "Заметки практикующего трейдера",
     "handle": "@rrdty581",
     "avatar": "./media/channel-avatar.jpg",
-    "description": "Заметки практикующего трейдера:  технический анализ, разбор паттернов и риск-менеджмент. А еще — изнанка дисциплины: как тренировки, йога и биохакинг помогают сохранять холодную голову у терминала.",
+    "description": "Заметки практикующего трейдера: теханализ валютных пар, паттерны и психология рынка. Веб-версия канала: https://saex3saex-lab.github.io/saex3saex-lab-tg-channel-site-rrdty581/.",
     "telegramUrl": "https://t.me/rrdty581",
     "subscribers": "4",
-    "updatedAt": "2026-12-08T12:00:20.151Z"
+    "updatedAt": "2026-12-08T13:17:27.714Z"
   },
   "posts": [
+    {
+      "id": 24,
+      "date": "2026-12-08T12:16:19+00:00",
+      "views": 1,
+      "telegramPostUrl": "https://t.me/rrdty581/24",
+      "tags": [
+        "33"
+      ],
+      "html": "<p><b>Добро пожаловать в «Заметки практикующего трейдера»&#33;</b><br/>Этот канал — рабочий дневник по торговле на рынке Forex. Здесь публикуются практические разборы 28 валютных пар, поиск графических формаций (паттерны M и W), работа с уровнями Фибоначчи, скользящими средними и ключевыми правилами торговой дисциплины без лишней теории и «воды».<br/><b>Как удобно читать и искать материалы:</b> Чтобы не листать всю ленту в поисках нужного разбора, создана <a href=\"https://www.google.com/url?sa=E&amp;amp;source=gmail&amp;amp;q=https://saex3saex-lab.github.io/saex3saex-lab-tg-channel-site-rrdty581/\" target=\"_blank\" rel=\"noopener\" onclick=\"return confirm('Open this link?\\n\\n'+this.href);\"><b>полная веб-версия канала с удобным поиском и архивом всех публикаций</b></a>.<br/><b>Что внутри веб-архива:</b><br/>Быстрый поиск по ключевым словам, валютным парам и темам<br/>Удобное чтение длинных аналитических заметок с компьютера и телефона<br/>Структурированная лента всех вышедших постов<br/>Сохраняйте в закладки <a href=\"https://www.google.com/url?sa=E&amp;amp;source=gmail&amp;amp;q=https://saex3saex-lab.github.io/saex3saex-lab-tg-channel-site-rrdty581/\" target=\"_blank\" rel=\"noopener\" onclick=\"return confirm('Open this link?\\n\\n'+this.href);\"><b>сайт-архив канала</b></a> и подписывайтесь на обновления, чтобы не пропускать новые разборы рынка.</p>",
+      "comments": [],
+      "reactions": []
+    },
     {
       "id": 23,
       "date": "2026-12-08T09:26:57+00:00",
@@ -176,7 +188,7 @@
     {
       "id": 15,
       "date": "2026-09-03T21:34:40+00:00",
-      "views": 10,
+      "views": 11,
       "telegramPostUrl": "https://t.me/rrdty581/15",
       "tags": [
         "EUR/JPY",
@@ -200,7 +212,7 @@
     {
       "id": 14,
       "date": "2026-09-02T07:00:13+00:00",
-      "views": 7,
+      "views": 8,
       "telegramPostUrl": "https://t.me/rrdty581/14",
       "tags": [],
       "html": "<p>&quot;Повторение азиатского кризиса 1997&nbsp;года? В&nbsp;HSBC увидели сходства&quot;</p><p><a href=\"https://ru.investing.com/news/economy-news/article-3372301\" target=\"_blank\" rel=\"noopener\">https://ru.investing.com/news/economy-news/article-3372301</a></p>",
@@ -220,7 +232,7 @@
     {
       "id": 13,
       "date": "2026-09-01T04:28:04+00:00",
-      "views": 7,
+      "views": 8,
       "telegramPostUrl": "https://t.me/rrdty581/13",
       "tags": [],
       "html": "<p><a href=\"https://x.com/MarketPowerUA/status/2094573126868701283\" target=\"_blank\" rel=\"noopener\">https://x.com/MarketPowerUA/status/2094573126868701283</a></p>",
@@ -241,7 +253,7 @@
     {
       "id": 12,
       "date": "2026-08-30T08:44:48+00:00",
-      "views": 10,
+      "views": 11,
       "telegramPostUrl": "https://t.me/rrdty581/12",
       "tags": [
         "btc",
@@ -271,7 +283,7 @@
     {
       "id": 9,
       "date": "2026-08-30T08:42:08+00:00",
-      "views": 6,
+      "views": 7,
       "telegramPostUrl": "https://t.me/rrdty581/9",
       "tags": [
         "btc",
@@ -294,7 +306,7 @@
     {
       "id": 6,
       "date": "2026-08-27T19:35:57+00:00",
-      "views": 6,
+      "views": 7,
       "telegramPostUrl": "https://t.me/rrdty581/6",
       "tags": [
         "AUD/JPY"
@@ -311,7 +323,7 @@
     {
       "id": 5,
       "date": "2026-08-27T19:35:17+00:00",
-      "views": 6,
+      "views": 7,
       "telegramPostUrl": "https://t.me/rrdty581/5",
       "tags": [
         "AUD/JPY",
