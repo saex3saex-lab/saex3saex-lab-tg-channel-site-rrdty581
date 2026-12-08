@@ -6,13 +6,34 @@
     "description": "Заметки практикующего трейдера:  технический анализ, разбор паттернов и риск-менеджмент. А еще — изнанка дисциплины: как тренировки, йога и биохакинг помогают сохранять холодную голову у терминала.",
     "telegramUrl": "https://t.me/rrdty581",
     "subscribers": "4",
-    "updatedAt": "2026-12-08T09:02:32.217Z"
+    "updatedAt": "2026-12-08T10:33:35.631Z"
   },
   "posts": [
     {
+      "id": 23,
+      "date": "2026-12-08T09:26:57+00:00",
+      "views": 3,
+      "telegramPostUrl": "https://t.me/rrdty581/23",
+      "tags": [
+        "eurusd",
+        "forex",
+        "трейдинг",
+        "теханализ",
+        "tradingsignals",
+        "trading",
+        "technicalanalysis",
+        "fxsignals",
+        "EUR/USD",
+        "Sell"
+      ],
+      "html": "<p><b>🇷🇺 Русский вариант</b><br/>&nbsp;<br/><b>EUR/USD (H1) — Торговый план</b><br/>&nbsp;<br/><b>Направление сделки:</b> Sell<br/>&nbsp;<br/><b>Техническое обоснование:</b> На таймфрейме <b>H1</b> сохраняется основной нисходящий тренд под снижающейся <b>EMA 200</b> (белая линия, ~1.08730). Коррекционный отскок от минимумов упёрся в динамическое сопротивление <b>EMA 200</b> (1.08750), после чего цена развернулась вниз, пробила быструю <b>EMA 20</b> (голубая) и в моменте продавливает красную <b>EMA 50</b> (~1.08510). Гистограмма <b>MACD (12, 26, 9)</b> уверенно снижается ниже сигнальной линии к нулевой отметке, подтверждая затухание коррекции и возврат продавцов.<br/>&nbsp;<br/><b>Цена входа:</b> <b>1.08450</b> (после подтверждённого закрытия H1 ниже EMA 50) или на откате в зону <b>1.08650 – 1.08720</b><br/>&nbsp;<br/><b>Стоп-лосс (S/L):</b> <b>1.08880</b> (за локальный максимум 1.08750 и линию EMA 200)<br/>&nbsp;<br/><b>Тейк-профит (T/P):</b> <b>1.08150</b> (первая цель) / <b>1.07950</b> (локальный минимум)<br/>&nbsp;<br/><b>Риск-менеджмент:</b> Риск на сделку не более <b>1–2%</b> от депозита. Горизонт отработки — <b>24–48 часов</b>.<br/>&nbsp;<br/>⚠️ Дисклеймер: Аналитика и сделки носят исключительно образовательный характер и не являются индивидуальной инвестрекомендацией. Торговля сопряжена с риском — управляйте рисками самостоятельно.<br/>&nbsp;<br/><span class=\"inline-tag\">#EURUSD</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Трейдинг</span> <span class=\"inline-tag\">#Теханализ</span> <span class=\"inline-tag\">#TradingSignals</span><br/>&nbsp;<br/><b>🇬🇧 English version</b><br/>&nbsp;<br/><b>EUR/USD (H1) — Trade Setup</b><br/>&nbsp;<br/><b>Trade Direction:</b> Sell<br/>&nbsp;<br/><b>Technical Rationale:</b> On the <b>H1</b> timeframe, the primary downtrend remains intact beneath the declining <b>EMA 200</b> (white line, ~1.08730). The corrective bounce stalled right at the <b>EMA 200</b> dynamic resistance (1.08750), rolling over to break below the fast <b>EMA 20</b> (cyan) and currently testing the red <b>EMA 50</b> (~1.08510) from above. The <b>MACD (12, 26, 9)</b> histogram is declining below its signal line toward the zero level, confirming fading bullish momentum and renewed selling pressure.<br/>&nbsp;<br/><b>Entry Price:</b> <b>1.08450</b> (upon confirmed H1 close below EMA 50) or on a pullback to <b>1.08650 – 1.08720</b><br/>&nbsp;<br/><b>Stop-Loss (S/L):</b> <b>1.08880</b> (above the 1.08750 swing high and EMA 200)<br/>&nbsp;<br/><b>Take-Profit (T/P):</b> <b>1.08150</b> (TP1) / <b>1.07950</b> (TP2, recent swing low)<br/>&nbsp;<br/><b>Risk Management:</b> Risk no more than <b>1–2%</b> per trade. Expected horizon: <b>24–48 hours</b>.<br/>&nbsp;<br/>⚠️ Disclaimer: Analytics and trade setups are for educational purposes only and do not constitute personalized investment advice. Trading involves substantial risk — manage your risk independently.<br/>&nbsp;<br/><span class=\"inline-tag\">#EURUSD</span> <span class=\"inline-tag\">#Forex</span> <span class=\"inline-tag\">#Trading</span> <span class=\"inline-tag\">#TechnicalAnalysis</span> <span class=\"inline-tag\">#FXSignals</span></p>",
+      "comments": [],
+      "reactions": []
+    },
+    {
       "id": 21,
       "date": "2026-09-25T08:19:41+00:00",
-      "views": 11,
+      "views": 12,
       "telegramPostUrl": "https://t.me/rrdty581/21",
       "tags": [
         "nzdjpy",
@@ -42,7 +63,7 @@
     {
       "id": 20,
       "date": "2026-09-21T13:42:09+00:00",
-      "views": 12,
+      "views": 13,
       "telegramPostUrl": "https://t.me/rrdty581/20",
       "tags": [
         "chfjpy",
