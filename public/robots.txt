@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saex3saex-lab.github.io/saex3saex-lab-tg-channel-site-rrdty581/sitemap.xml

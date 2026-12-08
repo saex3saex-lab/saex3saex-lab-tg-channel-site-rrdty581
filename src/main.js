@@ -100,14 +100,19 @@ function renderChannelHeader() {
     document.title = `${ch.title} — лента Telegram-канала`;
   }
 
-  els.avatar.replaceChildren();
   if (ch.avatar) {
-    const img = document.createElement('img');
-    img.src = ch.avatar;
-    img.alt = ch.title || 'Аватар канала';
-    img.className = 'channel-avatar__img';
-    els.avatar.appendChild(img);
+    const existingImg = els.avatar.querySelector('img.channel-avatar__img');
+    if (existingImg && existingImg.getAttribute('src') === ch.avatar) {
+      existingImg.alt = ch.title || 'Аватар канала';
+    } else {
+      const img = document.createElement('img');
+      img.src = ch.avatar;
+      img.alt = ch.title || 'Аватар канала';
+      img.className = 'channel-avatar__img';
+      els.avatar.replaceChildren(img);
+    }
   } else {
+    els.avatar.replaceChildren();
     const initials = (ch.title || 'ТГ')
       .split(/\s+/)
       .slice(0, 2)
@@ -228,19 +233,204 @@ function getFilteredPosts() {
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
-async function renderFeed() {
+let feedRenderToken = 0;
+
+function bindInlineTags(bodyEl) {
+  bodyEl.querySelectorAll('.inline-tag').forEach((span) => {
+    const clean = span.textContent.replace(/^#/, '').trim().toLowerCase();
+    span.addEventListener('click', () => {
+      state.activeTag = state.activeTag === clean ? null : clean;
+      renderTags();
+      renderFeed();
+    });
+  });
+}
+
+function bindReactionButton(btn, postId, emoji, baseCount) {
+  const key = `${postId}:${emoji}`;
+  const isVoted = Boolean(state.votedReactions[key]);
+  btn.classList.toggle('is-voted', isVoted);
+  btn.setAttribute('aria-pressed', String(isVoted));
+  btn.textContent = `${emoji} ${baseCount + (isVoted ? 1 : 0)}`;
+
+  btn.addEventListener('click', () => {
+    state.votedReactions[key] = !state.votedReactions[key];
+    saveJsonStorage('tg-site-reactions', state.votedReactions);
+    const nowVoted = state.votedReactions[key];
+    btn.classList.toggle('is-voted', nowVoted);
+    btn.setAttribute('aria-pressed', String(nowVoted));
+    btn.textContent = `${emoji} ${baseCount + (nowVoted ? 1 : 0)}`;
+  });
+}
+
+function bindCopyLinkButton(copyBtn, postId) {
+  copyBtn.addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}#post-${postId}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(`Ссылка на пост #${postId} скопирована`);
+    } catch {
+      location.hash = `post-${postId}`;
+      showToast(`Открыт пост #${postId}`);
+    }
+  });
+}
+
+function createCommentsForPost(post) {
+  return createCommentsSection(post.id, post.comments || [], {
+    savedComments: state.localComments[post.id] || [],
+    giscusConfig: state.channel?.giscus,
+    onAddComment: (id, comment) => {
+      state.localComments[id] = [...(state.localComments[id] || []), comment];
+      saveJsonStorage('tg-site-comments', state.localComments);
+      showToast('Комментарий добавлен');
+    }
+  });
+}
+
+function hydratePrerenderedTags() {
+  if (els.tagStrip.dataset.prerendered !== 'true' || els.tagStrip.dataset.hydrated === 'true') {
+    return false;
+  }
+  const chips = els.tagStrip.querySelectorAll('.tag-chip[data-tag]');
+  if (!chips.length) return false;
+
+  els.tagStrip.dataset.hydrated = 'true';
+  chips.forEach((btn) => {
+    const rawTag = btn.dataset.tag || '';
+    btn.addEventListener('click', () => {
+      state.activeTag = rawTag ? (state.activeTag === rawTag ? null : rawTag) : null;
+      renderTags();
+      renderFeed();
+    });
+  });
+  return true;
+}
+
+function hydratePrerenderedFeed() {
+  if (els.feed.dataset.prerendered !== 'true' || els.feed.dataset.hydrated === 'true') {
+    return false;
+  }
+
+  const expectedUpdated = els.feed.dataset.prerenderUpdated || '';
+  const currentUpdated = String(state.channel?.updatedAt || '');
+  if (expectedUpdated !== currentUpdated) {
+    return false;
+  }
+
   const posts = getFilteredPosts();
-  els.feed.replaceChildren();
+  const existingArticles = [...els.feed.querySelectorAll('article.post-card[data-post-id]')];
+  if (existingArticles.length !== posts.length) {
+    return false;
+  }
+
+  for (let i = 0; i < posts.length; i++) {
+    if (String(posts[i].id) !== existingArticles[i].dataset.postId) {
+      return false;
+    }
+  }
+
+  els.feed.dataset.hydrated = 'true';
+
+  // Refresh date divider labels to the visitor's local timezone
+  els.feed.querySelectorAll('.date-divider[data-day-iso]').forEach((divider) => {
+    const label = formatDayGroup(divider.dataset.dayIso);
+    const pill = divider.querySelector('span');
+    if (label && pill) pill.textContent = label;
+  });
+
+  for (let i = 0; i < posts.length; i++) {
+    const post = posts[i];
+    const article = existingArticles[i];
+
+    const body = article.querySelector('.post-body');
+    if (body) {
+      bindInlineTags(body);
+    }
+
+    if (post.chart) {
+      const chartEl = createInteractiveChart(post.chart, { onExpand: openChartLightbox });
+      const chartFallback = article.querySelector('[data-chart-fallback]');
+      if (chartFallback) {
+        chartFallback.replaceWith(chartEl);
+      } else if (body) {
+        body.after(chartEl);
+      }
+    }
+
+    if (post.poll) {
+      const pollEl = createPollElement(post.poll, post.id, {
+        savedVote: state.pollVotes[post.id],
+        onVote: (id, selection) => {
+          if (selection === null) delete state.pollVotes[id];
+          else state.pollVotes[id] = selection;
+          saveJsonStorage('tg-site-poll-votes', state.pollVotes);
+        }
+      });
+      const pollFallback = article.querySelector('[data-poll-fallback]');
+      if (pollFallback) {
+        pollFallback.replaceWith(pollEl);
+      } else if (body) {
+        body.after(pollEl);
+      }
+    }
+
+    if (Array.isArray(post.media) && post.media.length) {
+      article.querySelectorAll('.post-media-btn[data-media-index]').forEach((btn) => {
+        const idx = Number(btn.dataset.mediaIndex);
+        const item = post.media[idx];
+        if (item) {
+          btn.addEventListener('click', () => openMediaLightbox(item));
+        }
+      });
+    }
+
+    const reactionsByEmoji = new Map((post.reactions || []).map((r) => [r.emoji, Number(r.count) || 0]));
+    article.querySelectorAll('.reaction-pill[data-reaction-emoji]').forEach((btn) => {
+      const emoji = btn.dataset.reactionEmoji;
+      const baseCount = reactionsByEmoji.get(emoji) ?? (Number(btn.dataset.baseCount) || 0);
+      bindReactionButton(btn, post.id, emoji, baseCount);
+    });
+
+    const timeEl = article.querySelector('.post-meta time[datetime]');
+    if (timeEl) {
+      const localTime = formatTime(post.date);
+      if (localTime) timeEl.textContent = localTime;
+    }
+
+    const copyBtn = article.querySelector('.copy-link-btn');
+    if (copyBtn) {
+      bindCopyLinkButton(copyBtn, post.id);
+    }
+
+    const staticComments = article.querySelector('details.post-comments');
+    const interactiveComments = createCommentsForPost(post);
+    if (staticComments) {
+      if (staticComments.open) interactiveComments.open = true;
+      staticComments.replaceWith(interactiveComments);
+    } else {
+      article.appendChild(interactiveComments);
+    }
+  }
+
+  return true;
+}
+
+async function renderFeed() {
+  const token = ++feedRenderToken;
+  const posts = getFilteredPosts();
 
   if (!posts.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.textContent = 'По выбранным фильтрам постов не найдено.';
-    els.feed.appendChild(empty);
+    els.feed.replaceChildren(empty);
     return;
   }
 
+  const fragment = document.createDocumentFragment();
   let lastDay = null;
+
   for (let i = 0; i < posts.length; i++) {
     const post = posts[i];
     const dayLabel = formatDayGroup(post.date);
@@ -251,12 +441,13 @@ async function renderFeed() {
       const pill = document.createElement('span');
       pill.textContent = dayLabel;
       divider.appendChild(pill);
-      els.feed.appendChild(divider);
+      fragment.appendChild(divider);
     }
 
     const article = document.createElement('article');
     article.className = i >= 3 ? 'post-card is-deferred' : 'post-card';
     article.id = `post-${post.id}`;
+    article.dataset.postId = String(post.id);
 
     // Top metadata row
     const top = document.createElement('div');
@@ -291,16 +482,9 @@ async function renderFeed() {
     const body = document.createElement('div');
     body.className = 'post-body';
     await safeSetHTML(body, post.html || '');
+    if (token !== feedRenderToken) return;
 
-    body.querySelectorAll('.inline-tag').forEach((span) => {
-      const clean = span.textContent.replace(/^#/, '').trim().toLowerCase();
-      span.addEventListener('click', () => {
-        state.activeTag = state.activeTag === clean ? null : clean;
-        renderTags();
-        renderFeed();
-      });
-    });
-
+    bindInlineTags(body);
     article.appendChild(body);
 
     // Optional interactive chart
@@ -381,21 +565,10 @@ async function renderFeed() {
     const reactionsEl = document.createElement('div');
     reactionsEl.className = 'reactions';
     (post.reactions || []).forEach((r) => {
-      const key = `${post.id}:${r.emoji}`;
-      const isVoted = Boolean(state.votedReactions[key]);
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `reaction-pill${isVoted ? ' is-voted' : ''}`;
-      btn.setAttribute('aria-pressed', String(isVoted));
-      btn.textContent = `${r.emoji} ${r.count + (isVoted ? 1 : 0)}`;
-      btn.addEventListener('click', () => {
-        state.votedReactions[key] = !state.votedReactions[key];
-        saveJsonStorage('tg-site-reactions', state.votedReactions);
-        const nowVoted = state.votedReactions[key];
-        btn.classList.toggle('is-voted', nowVoted);
-        btn.setAttribute('aria-pressed', String(nowVoted));
-        btn.textContent = `${r.emoji} ${r.count + (nowVoted ? 1 : 0)}`;
-      });
+      btn.className = 'reaction-pill';
+      bindReactionButton(btn, post.id, r.emoji, Number(r.count) || 0);
       reactionsEl.appendChild(btn);
     });
 
@@ -417,36 +590,20 @@ async function renderFeed() {
     copyBtn.type = 'button';
     copyBtn.className = 'copy-link-btn';
     copyBtn.textContent = 'Ссылка';
-    copyBtn.addEventListener('click', async () => {
-      const url = `${location.origin}${location.pathname}#post-${post.id}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast(`Ссылка на пост #${post.id} скопирована`);
-      } catch {
-        location.hash = `post-${post.id}`;
-        showToast(`Открыт пост #${post.id}`);
-      }
-    });
+    bindCopyLinkButton(copyBtn, post.id);
     meta.appendChild(copyBtn);
 
     footer.append(reactionsEl, meta);
     article.appendChild(footer);
 
     // Collapsible Telegram-style comments thread
-    article.appendChild(
-      createCommentsSection(post.id, post.comments || [], {
-        savedComments: state.localComments[post.id] || [],
-        giscusConfig: state.channel?.giscus,
-        onAddComment: (id, comment) => {
-          state.localComments[id] = [...(state.localComments[id] || []), comment];
-          saveJsonStorage('tg-site-comments', state.localComments);
-          showToast('Комментарий добавлен');
-        }
-      })
-    );
+    article.appendChild(createCommentsForPost(post));
 
-    els.feed.appendChild(article);
+    fragment.appendChild(article);
   }
+
+  if (token !== feedRenderToken) return;
+  els.feed.replaceChildren(fragment);
 }
 
 function setupThemeSettings() {
@@ -697,10 +854,19 @@ async function init() {
     state.channel = data.channel;
     state.posts = Array.isArray(data.posts) ? data.posts : [];
     renderChannelHeader();
-    renderTags();
-    await renderFeed();
+    const hydratedFeed = hydratePrerenderedFeed();
+    if (!hydratedFeed || !hydratePrerenderedTags()) {
+      renderTags();
+    }
+    if (!hydratedFeed) {
+      await renderFeed();
+    }
   } catch (err) {
-    els.feed.innerHTML = `<div class="empty-state">Не удалось загрузить ленту: ${escapeHtml(err.message)}</div>`;
+    if (els.feed.dataset.prerendered === 'true') {
+      showToast('Показана статическая версия ленты');
+    } else {
+      els.feed.innerHTML = `<div class="empty-state">Не удалось загрузить ленту: ${escapeHtml(err.message)}</div>`;
+    }
   }
 }
 
