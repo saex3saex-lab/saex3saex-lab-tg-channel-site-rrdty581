@@ -1,8 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const DEFAULT_SITE_URL =
-  'https://saex3saex-lab.github.io/saex3saex-lab-tg-channel-site-rrdty581/';
+export const DEFAULT_SITE_URL = 'https://saex3saex-lab.github.io/';
 
 const ALLOWED_ELEMENTS = new Set([
   'p',
